@@ -80,7 +80,7 @@ jobs:
           path: reports
       - name: Verificar umbral de cobertura
         run: |
-          THRESHOLD=80
+          THRESHOLD=101
           LINE=$(grep -o '<counter type="LINE"[^>]*>' reports/jacoco.xml | tail -1)
           MISSED=$(echo "$LINE" | grep -oP 'missed="\K[0-9]+')
           COVERED=$(echo "$LINE" | grep -oP 'covered="\K[0-9]+')
