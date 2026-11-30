@@ -91,3 +91,20 @@ jobs:
             exit 1
           fi
           echo "Coverage meets the threshold: $COVERAGE%"
+
+  # R2: 2 sistemas x 2 distribuciones de JDK 21 = 4 combinaciones
+  compat-matrix:
+    needs: archetype
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+        distribution: [temurin, zulu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: ${{ matrix.distribution }}
+      - run: mvn -B verify
